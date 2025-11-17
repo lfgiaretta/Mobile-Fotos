@@ -3,26 +3,27 @@ import { Alert, Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, Touchab
 import { useAuth } from '../contexts/AuthContext';
 
 export default function LoginScreen() {
-  const [pin, setPin] = useState('');
-  const { validatePin, resetPin } = useAuth();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const { login, resetAccount } = useAuth();
 
   const handleLogin = async () => {
-    if (pin.length < 4) {
-      Alert.alert('Erro', 'Digite seu PIN');
+    if (!email || !password) {
+      Alert.alert('Erro', 'Preencha todos os campos');
       return;
     }
 
-    const valid = await validatePin(pin);
-    if (!valid) {
-      Alert.alert('Erro', 'PIN incorreto');
-      setPin('');
+    const success = await login(email, password);
+    if (!success) {
+      Alert.alert('Erro', 'Email ou senha incorretos');
+      setPassword('');
     }
   };
 
-  const handleResetPin = () => {
+  const handleResetAccount = () => {
     Alert.alert(
-      'Redefinir PIN',
-      'Você tem certeza que deseja redefinir seu PIN? Isso não afetará suas entradas do diário.',
+      'Redefinir Conta',
+      'Você tem certeza que deseja redefinir sua conta? Isso não afetará suas entradas do diário.',
       [
         { text: 'Cancelar', style: 'cancel' },
         {
@@ -30,10 +31,10 @@ export default function LoginScreen() {
           style: 'destructive',
           onPress: async () => {
             try {
-              await resetPin();
-              Alert.alert('Sucesso', 'PIN redefinido! Crie um novo PIN.');
+              await resetAccount();
+              Alert.alert('Sucesso', 'Conta redefinida! Crie uma nova conta.');
             } catch {
-              Alert.alert('Erro', 'Não foi possível redefinir o PIN');
+              Alert.alert('Erro', 'Não foi possível redefinir a conta');
             }
           },
         },
@@ -46,26 +47,36 @@ export default function LoginScreen() {
       <View style={styles.container}>
         <Text style={styles.title}>📸</Text>
         <Text style={styles.appName}>Diário Fotográfico</Text>
-        <Text style={styles.subtitle}>Digite seu PIN para acessar</Text>
+        <Text style={styles.subtitle}>Entre com sua conta</Text>
 
         <TextInput
           style={styles.input}
-          placeholder="PIN"
+          placeholder="Email"
           placeholderTextColor="#999"
-          value={pin}
-          onChangeText={setPin}
-          keyboardType="numeric"
-          maxLength={6}
-          secureTextEntry
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
           autoFocus
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Senha"
+          placeholderTextColor="#999"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoCapitalize="none"
         />
 
         <TouchableOpacity style={styles.button} onPress={handleLogin}>
           <Text style={styles.buttonText}>Entrar</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.resetButton} onPress={handleResetPin}>
-          <Text style={styles.resetButtonText}>Esqueci meu PIN</Text>
+        <TouchableOpacity style={styles.resetButton} onPress={handleResetAccount}>
+          <Text style={styles.resetButtonText}>Esqueci minha senha</Text>
         </TouchableOpacity>
       </View>
     </TouchableWithoutFeedback>
@@ -101,12 +112,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     padding: 15,
     borderRadius: 10,
-    fontSize: 18,
+    fontSize: 16,
     marginBottom: 15,
     borderWidth: 2,
     borderColor: '#007AFF',
-    textAlign: 'center',
-    letterSpacing: 10,
     color: '#333',
   },
   button: {

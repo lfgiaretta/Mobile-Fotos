@@ -208,6 +208,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     padding: 10,
+    paddingBottom: 80,
   },
   entryCard: {
     flexDirection: 'row',

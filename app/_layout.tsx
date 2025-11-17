@@ -5,29 +5,61 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
-import CreatePinScreen from '../screens/CreatePinScreen';
 import LoginScreen from '../screens/LoginScreen';
+import RegisterScreen from '../screens/RegisterScreen';
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
-  const { isAuthenticated, hasPin } = useAuth();
+  const { isAuthenticated, hasAccount } = useAuth();
 
   // Se não estiver autenticado, mostrar telas de autenticação
   if (!isAuthenticated) {
-    if (!hasPin) {
-      return <CreatePinScreen />;
+    if (!hasAccount) {
+      return <RegisterScreen />;
     }
     return <LoginScreen />;
   }
 
-  // Se autenticado, mostrar navegação principal
+  // Se autenticado, mostrar navegação principal com tabs
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="create" />
-        <Stack.Screen name="entry/[id]" />
-        <Stack.Screen name="edit/[id]" />
+        <Stack.Screen 
+          name="(tabs)" 
+          options={{ 
+            headerShown: false,
+          }} 
+        />
+        <Stack.Screen 
+          name="index"
+          options={{ 
+            headerShown: false,
+          }} 
+        />
+        <Stack.Screen 
+          name="create" 
+          options={{ 
+            presentation: 'modal',
+            headerShown: false,
+            animation: 'slide_from_bottom',
+          }} 
+        />
+        <Stack.Screen 
+          name="entry/[id]" 
+          options={{ 
+            presentation: 'card',
+            headerShown: false,
+            animation: 'default',
+          }} 
+        />
+        <Stack.Screen 
+          name="edit/[id]" 
+          options={{ 
+            presentation: 'modal',
+            headerShown: false,
+            animation: 'slide_from_bottom',
+          }} 
+        />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

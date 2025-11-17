@@ -1,3 +1,3 @@
-import CalendarScreen from '../../screens/CalendarScreen';
+import CalendarScreen from '@/screens/CalendarScreen';
 
 export default CalendarScreen;

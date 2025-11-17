@@ -343,6 +343,7 @@ const styles = StyleSheet.create({
   },
   grid: {
     padding: 10,
+    paddingBottom: 80,
   },
   entryCard: {
     flex: 1,

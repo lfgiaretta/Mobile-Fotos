@@ -9,7 +9,7 @@ import { getEntries } from '../utils/storage';
 export default function HomeScreen() {
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const router = useRouter();
-  const { logout, resetPin } = useAuth();
+  const { user } = useAuth();
 
   const loadEntries = async () => {
     try {
@@ -41,38 +41,6 @@ export default function HomeScreen() {
       month: '2-digit',
       year: 'numeric',
     });
-  };
-
-  const handleLogout = () => {
-    Alert.alert(
-      'Sair',
-      'Deseja realmente sair?',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        { text: 'Sair', onPress: logout },
-      ]
-    );
-  };
-
-  const handleResetPin = () => {
-    Alert.alert(
-      'Redefinir PIN',
-      'Você deseja criar um novo PIN? Suas entradas do diário não serão afetadas.',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Continuar',
-          onPress: async () => {
-            try {
-              await resetPin();
-              Alert.alert('Sucesso', 'Agora você pode criar um novo PIN');
-            } catch {
-              Alert.alert('Erro', 'Não foi possível redefinir o PIN');
-            }
-          },
-        },
-      ]
-    );
   };
 
   const handleClearData = () => {
@@ -128,16 +96,19 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Meu Diário</Text>
+        <View>
+          <Text style={styles.title}>Meu Diário</Text>
+          {user && <Text style={styles.userName}>Olá, {user.name}!</Text>}
+        </View>
         <View style={styles.headerActions}>
+          <TouchableOpacity 
+            style={styles.addButton}
+            onPress={() => router.push('/create')}
+          >
+            <Text style={styles.addButtonText}>+</Text>
+          </TouchableOpacity>
           <TouchableOpacity onPress={handleClearData}>
             <Text style={styles.clearButton}>🗑️</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={handleResetPin}>
-            <Text style={styles.resetPinButton}>Novo PIN</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={handleLogout}>
-            <Text style={styles.logoutButton}>Sair</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -158,13 +129,6 @@ export default function HomeScreen() {
           contentContainerStyle={styles.listContainer}
         />
       )}
-
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => router.push('/create')}
-      >
-        <Text style={styles.fabText}>+</Text>
-      </TouchableOpacity>
     </View>
   );
 }
@@ -189,26 +153,36 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
   },
+  userName: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 4,
+  },
   headerActions: {
     flexDirection: 'row',
     gap: 15,
     alignItems: 'center',
   },
-  resetPinButton: {
-    color: '#FF9500',
-    fontSize: 16,
-    fontWeight: '600',
+  addButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#007AFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  addButtonText: {
+    color: 'white',
+    fontSize: 24,
+    fontWeight: '300',
+    marginTop: -2,
   },
   clearButton: {
     fontSize: 20,
   },
-  logoutButton: {
-    color: '#007AFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
   listContainer: {
     padding: 10,
+    paddingBottom: 80,
   },
   entryCard: {
     flexDirection: 'row',
@@ -268,26 +242,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
     textAlign: 'center',
-  },
-  fab: {
-    position: 'absolute',
-    bottom: 30,
-    right: 30,
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#007AFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
-    shadowColor: '#007AFF',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
-  },
-  fabText: {
-    color: 'white',
-    fontSize: 36,
-    fontWeight: '300',
   },
 });

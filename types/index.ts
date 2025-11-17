@@ -6,11 +6,21 @@ export interface DiaryEntry {
   createdAt: string;
 }
 
+export interface User {
+  email: string;
+  name: string;
+  photoUri?: string;
+  reminderTime?: string; // Horário do lembrete no formato "HH:mm"
+  reminderEnabled?: boolean;
+}
+
 export interface AuthContextType {
   isAuthenticated: boolean;
-  hasPin: boolean;
-  createPin: (pin: string) => Promise<boolean>;
-  validatePin: (pin: string) => Promise<boolean>;
+  hasAccount: boolean;
+  user: User | null;
+  register: (email: string, password: string, name: string) => Promise<boolean>;
+  login: (email: string, password: string) => Promise<boolean>;
   logout: () => void;
-  resetPin: () => Promise<void>;
+  resetAccount: () => Promise<void>;
+  updateUser: (user: User) => Promise<void>;
 }

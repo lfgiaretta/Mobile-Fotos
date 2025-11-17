@@ -14,7 +14,8 @@
         "NSCameraUsageDescription": "Este app precisa acessar a câmera para tirar fotos das suas entradas do diário.",
         "NSPhotoLibraryUsageDescription": "Este app precisa acessar a galeria de fotos para salvar e selecionar imagens.",
         "NSMicrophoneUsageDescription": "Este app precisa acessar o microfone para gravar vídeos (opcional)."
-      }
+      },
+      "bundleIdentifier": "com.segundotrabmobile.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,8 +29,11 @@
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
-      ]
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+      "package": "com.segundotrabmobile.app"
     },
     "web": {
       "output": "static",
@@ -41,6 +45,14 @@
         "expo-camera",
         {
           "cameraPermission": "Permitir que $(PRODUCT_NAME) acesse sua câmera para tirar fotos."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#007AFF",
+          "sounds": []
         }
       ],
       [
